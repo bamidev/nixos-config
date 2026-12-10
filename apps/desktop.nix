@@ -5,10 +5,6 @@
   pkgs,
   ...
 }:
-let
-  stonenet =
-    (builtins.getFlake "github:bamidev/stonenet/main").nixosModules.${builtins.currentSystem}.default;
-in
 {
   imports = [
     ./greetd.nix
@@ -18,7 +14,6 @@ in
     ./sway/system.nix
     ./syncthing/system.nix
     ./vikunja/system.nix
-    stonenet
   ];
 
   environment.systemPackages =
@@ -54,15 +49,4 @@ in
       texliveFull
       texpresso
     ]);
-
-  services = {
-    stonenet = {
-      enable = true;
-      desktop.enable = true;
-
-      config = {
-        bucket_size = 6;
-      };
-    };
-  };
 }
