@@ -236,11 +236,6 @@
 
   services.gvfs.enable = true;
 
-  services.tigerbeetle = {
-    enable = true;
-    addresses = [ "3000" ];
-  };
-
   virtualisation.podman = {
     enable = true;
 
