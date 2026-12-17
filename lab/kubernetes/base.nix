@@ -1,11 +1,17 @@
 {
   config,
-  lib,
   pkgs,
   ...
 }:
 let
   secretsPath = config.services.kubernetes.secretsPath;
+
+  crictlConfig = ''
+    runtime-endpoint: unix:///run/containerd/containerd.sock
+    image-endpoint: unix:///run/containerd/containerd.sock
+    timeout: 10
+    debug: true
+  '';
 
   flannelKubeconfig = pkgs.writers.writeText "flannel.kubeconfig" ''
     apiVersion: v1
@@ -35,10 +41,15 @@ let
   nodeExporterPort = 9100;
 in
 {
-  environment.systemPackages = with pkgs; [
-    containerd
-    kubectl
-  ];
+  environment = {
+    etc."crictl.yaml".text = crictlConfig;
+
+    systemPackages = with pkgs; [
+      containerd
+      cri-tools
+      kubectl
+    ];
+  };
 
   # Allow all the possible node ports
   networking.firewall = {
