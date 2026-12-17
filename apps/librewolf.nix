@@ -70,7 +70,7 @@
         force = true;
 
         order = [
-          "policy-DuckDuckGo Lite"
+          "DuckDuckGo Lite"
           "wikipedia"
           "Nix Packages"
           "Nix Options"
@@ -80,6 +80,22 @@
         ];
 
         engines = {
+          # DuckDuckGo Lite is nice because it doesn't require me to use JavaScript.
+          "DuckDuckGo Lite" = {
+            definedAliases = [ "@d" ];
+            urls = [
+              {
+                template = "https://lite.duckduckgo.com/lite/";
+                params = [
+                  {
+                    name = "q";
+                    value = "{searchTerms}";
+                  }
+                ];
+              }
+            ];
+          };
+
           "Nix Packages" = {
             urls = [
               {
@@ -154,7 +170,6 @@
           bing.metaData.alias = "@b";
           google.metaData.alias = "@g";
           ddg.metaData.alias = "@ddg";
-          "policy-DuckDuckGo Lite".metaData.alias = "@d";
           wikipedia.metaData.alias = "@w";
         };
       };
