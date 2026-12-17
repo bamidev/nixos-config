@@ -223,7 +223,7 @@ let
 
       ${openssh}/bin/ssh $1 "mkdir -p ~/.certs"
       ${openssh}/bin/scp "${secretsPath}/ca.pem" "$1:~/.certs/ca.pem"
-      deploy-pair $1 admin
+      #deploy-pair $1 admin
       deploy-pair $1 flannel
       deploy-pair $1 kubelet
       deploy-pair $1 proxy
